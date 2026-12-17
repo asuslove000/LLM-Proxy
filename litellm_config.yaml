@@ -98,18 +98,33 @@ model_list:
       model: groq/openai/gpt-oss-20b
       api_key: os.environ/GROQ_API_KEY
 
+  # --- Google Gemini Backups (1M context; handles long VS Code chats) ---
+  - model_name: backup-gemini-flash
+    litellm_params:
+      model: gemini/gemini-3.8-flash
+      api_key: os.environ/GEMINI_API_KEY
+
+  - model_name: backup-gemini-lite
+    litellm_params:
+      model: gemini/gemini-3.5-flash-lite
+      api_key: os.environ/GEMINI_API_KEY
+
+  - model_name: backup-gemini-latest
+    litellm_params:
+      model: gemini/gemini-flash-latest
+      api_key: os.environ/GEMINI_API_KEY
+
 router_settings:
   fallbacks:
-    - {"dev-team": ["backup-nemotron", "backup-flint", "backup-groq-gpt120b", "backup-groq-qwen", "backup-lightning", "backup-gemma", "backup-groq-gpt20b", "backup-auto"]}
-    - {"ux-ui-team": ["backup-vision", "backup-gemma-fast", "backup-glm", "backup-groq-gpt120b", "backup-groq-qwen", "backup-nemotron", "backup-auto"]}
-    - {"security-team": ["backup-glm", "backup-groq-gpt120b", "backup-gemma", "backup-groq-qwen", "backup-lightning", "backup-flint", "backup-auto"]}
-    - {"db-architect-team": ["backup-glm", "backup-groq-gpt120b", "backup-gemma", "backup-groq-qwen", "backup-lightning", "backup-flint", "backup-auto"]}
-    - {"qa-test-team": ["backup-flint", "backup-groq-qwen", "backup-nemotron", "backup-groq-gpt120b", "backup-lightning", "backup-gemma", "backup-auto"]}
-    - {"lead-team": ["backup-nemotron", "backup-groq-gpt120b", "backup-groq-qwen", "backup-lightning", "backup-flint", "backup-gemma", "backup-auto"]}
+    - {"dev-team": ["backup-gemini-lite", "backup-groq-gpt120b", "backup-nemotron", "backup-flint", "backup-groq-qwen", "backup-lightning", "backup-gemini-flash", "backup-auto"]}
+    - {"ux-ui-team": ["backup-gemini-lite", "backup-vision", "backup-gemma-fast", "backup-groq-gpt120b", "backup-glm", "backup-gemini-flash", "backup-auto"]}
+    - {"security-team": ["backup-gemini-lite", "backup-groq-gpt120b", "backup-glm", "backup-gemma", "backup-gemini-latest", "backup-auto"]}
+    - {"db-architect-team": ["backup-gemini-lite", "backup-groq-gpt120b", "backup-glm", "backup-gemma", "backup-gemini-latest", "backup-auto"]}
+    - {"qa-test-team": ["backup-gemini-lite", "backup-groq-qwen", "backup-flint", "backup-nemotron", "backup-groq-gpt120b", "backup-auto"]}
+    - {"lead-team": ["backup-gemini-lite", "backup-groq-gpt120b", "backup-nemotron", "backup-groq-qwen", "backup-lightning", "backup-gemini-flash", "backup-auto"]}
   num_retries: 1
   timeout: 90
-  allowed_fails: 1
-  cooldown_time: 60
+  disable_cooldowns: true
 
 litellm_settings:
   drop_params: true

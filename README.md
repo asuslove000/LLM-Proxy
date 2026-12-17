@@ -206,3 +206,5 @@ Role agents in `.github/agents/`:
 ## 11. License
 
 Internal use — proprietary.
+
+powershell -ExecutionPolicy Bypass -File .\check-limits.ps1
