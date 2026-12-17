@@ -1,0 +1,16 @@
+# Secrets & Environment
+.env
+.env.local
+.env.*.local
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# Logs & Python
+*.log
+__pycache__/
+*.py[cod]

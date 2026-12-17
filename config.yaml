@@ -1,0 +1,36 @@
+models:
+  - name: Lead Team
+    provider: openai
+    model: lead-team
+    apiBase: http://localhost:4000/v1
+    apiKey: ${LITELLM_MASTER_KEY}
+
+  - name: Dev Team
+    provider: openai
+    model: dev-team
+    apiBase: http://localhost:4000/v1
+    apiKey: ${LITELLM_MASTER_KEY}
+
+  - name: UX/UI Team
+    provider: openai
+    model: ux-ui-team
+    apiBase: http://localhost:4000/v1
+    apiKey: ${LITELLM_MASTER_KEY}
+
+  - name: Security Team
+    provider: openai
+    model: security-team
+    apiBase: http://localhost:4000/v1
+    apiKey: ${LITELLM_MASTER_KEY}
+
+  - name: DB & Architect Team
+    provider: openai
+    model: db-architect-team
+    apiBase: http://localhost:4000/v1
+    apiKey: ${LITELLM_MASTER_KEY}
+
+  - name: QA & Test Team
+    provider: openai
+    model: qa-test-team
+    apiBase: http://localhost:4000/v1
+    apiKey: ${LITELLM_MASTER_KEY}
