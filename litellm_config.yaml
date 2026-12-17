@@ -113,6 +113,7 @@ router_settings:
 
 litellm_settings:
   drop_params: true
+  callbacks: strip_fields.proxy_handler_instance
 
 general_settings:
   master_key: os.environ/LITELLM_MASTER_KEY
